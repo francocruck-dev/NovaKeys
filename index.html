@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="es" style=""><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuentas premium, entregadas al instante. Stock real, no promesas.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&amp;family=Open+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+--primary:#00ff88;
+--secondary:#00ff88;
+--accent:#ff0080;
+--bg:#000000;
+--text:#ffffff;
+--panel:#1f1f1f;
+--band:#0d0d0d;
+}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+body{background:var(--bg);color:var(--text);font-family:'Open Sans',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;margin:0;line-height:1.05}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1280px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{position:relative}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:'Montserrat',sans-serif;font-weight:700;border:none;cursor:pointer;border-radius:6px;transition:transform .2s ease,box-shadow .2s ease;text-align:center}
+.btn-primary{background:var(--accent);color:#fff;padding:.95em 1.6em;font-size:1rem;box-shadow:0 0 0 rgba(255,0,128,0);letter-spacing:.02em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,0,128,.45)}
+.btn-buy{background:var(--primary);color:#000;padding:.7em 1em;font-size:.9rem;width:100%;justify-content:center;display:inline-flex;align-items:center}
+.btn-buy:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--primary);border:1px solid var(--primary);padding:.9em 1.6em;font-size:1rem}
+.btn-ghost:hover{background:rgba(0,255,136,.1)}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,255,136,.18)}
+.navrow{display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding-block:12px}
+.wordmark{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(20px,2.4vw,26px);color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.wordmark span{color:var(--primary)}
+.navlinks{display:flex;gap:clamp(10px,1.6vw,22px);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.03em}
+.navlinks a{color:#cfcfcf}
+.navlinks a:hover{color:var(--primary)}
+.search{margin-left:auto;flex:1;max-width:320px;min-width:0}
+.search input{width:100%;background:#141414;border:1px solid #2a2a2a;color:#fff;padding:.6em .9em;border-radius:6px;font-family:'Open Sans';font-size:.85rem}
+.search input::placeholder{color:#777}
+.search input:focus{outline:none;border-color:var(--primary)}
+@media(max-width:820px){.navlinks{display:none}.search{margin-left:auto}}
+
+/* hero */
+#storefront-hero{padding-top:82px}
+.hero-top{padding-top:clamp(28px,5vw,52px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(26px,4vw,40px)}
+.tab{font-family:'Montserrat';font-weight:700;font-size:.82rem;letter-spacing:.03em;padding:.55em 1.1em;border-radius:100px;border:1px solid #2a2a2a;color:#bbb;background:#111;cursor:pointer;transition:.2s}
+.tab.active{background:var(--primary);color:#000;border-color:var(--primary)}
+.tab:hover:not(.active){border-color:var(--primary);color:var(--primary)}
+.hero-head{max-width:1100px;margin-bottom:clamp(28px,4vw,44px)}
+.hero-head h1{font-weight:900;font-size:clamp(2.6rem,8vw,6.4rem);letter-spacing:-.03em}
+.hero-head h1 em{font-style:normal;color:var(--primary)}
+.hero-sub{font-family:'Montserrat';font-weight:400;font-size:clamp(1rem,2vw,1.3rem);color:#cfcfcf;margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4em .9em;align-items:center}
+.livedot{display:inline-flex;align-items:center;gap:.45em;color:var(--primary);font-weight:700}
+.livedot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--primary);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,136,.6)}70%{box-shadow:0 0 0 8px rgba(0,255,136,0)}100%{box-shadow:0 0 0 0 rgba(0,255,136,0)}}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:clamp(30px,4vw,48px)}
+.hero-cta-note{font-size:.85rem;color:#888}
+
+/* product grid */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:clamp(50px,8vw,90px)}
+.card{background:var(--panel);border:1px solid rgba(0,255,136,.28);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,255,136,.12);border-color:var(--primary)}
+.card .pname{font-family:'Montserrat';font-weight:700;font-size:1.05rem}
+.card .price{font-family:'Montserrat';font-weight:900;font-size:1.7rem;color:#fff}
+.card .price small{font-size:.7rem;color:#888;font-weight:400}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:.72rem;font-weight:700;font-family:'Montserrat';padding:.35em .7em;border-radius:100px;letter-spacing:.02em}
+.badge-stock{background:rgba(0,255,136,.14);color:var(--primary);border:1px solid rgba(0,255,136,.35)}
+.badge-instant{background:rgba(255,0,128,.14);color:var(--accent);border:1px solid rgba(255,0,128,.4)}
+.card .spacer{flex:1}
+
+/* how it works */
+#how-instant-works{background:var(--band);padding-block:clamp(64px,9vw,120px)}
+.how-lead{max-width:640px;margin-bottom:clamp(38px,6vw,64px)}
+.how-lead h2{font-weight:900;font-size:clamp(1.9rem,4.5vw,3.2rem);letter-spacing:-.02em}
+.how-lead p{color:#aaa;margin-top:.8rem;font-size:1.05rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,42px)}
+.step{position:relative}
+.step .num{font-family:'Montserrat';font-weight:900;font-size:clamp(3.2rem,7vw,5.5rem);color:transparent;-webkit-text-stroke:2px var(--primary);line-height:.9;margin-bottom:.3em}
+.step:nth-child(2) .num{-webkit-text-stroke-color:var(--accent)}
+.step h3{font-family:'Montserrat';font-weight:700;font-size:1.2rem;margin-bottom:.5em}
+.step p{color:#9a9a9a;font-size:.98rem}
+.how-flowimg{margin-top:clamp(40px,6vw,72px);border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(0,255,136,.25)}
+.how-flowimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.how-flowimg .cap{position:absolute;bottom:0;left:0;right:0;padding:clamp(18px,3vw,32px);background:linear-gradient(transparent,rgba(0,0,0,.9));font-family:'Montserrat';font-weight:700;font-size:clamp(1rem,2.4vw,1.6rem)}
+.how-flowimg .cap b{color:var(--primary)}
+@media(max-width:720px){.steps{grid-template-columns:1fr;gap:30px}}
+
+/* stats */
+#proof-metrics{padding-block:clamp(70px,11vw,150px);text-align:center;overflow:hidden}
+.stat-lead{font-family:'Montserrat';font-weight:400;color:#888;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;margin-bottom:clamp(30px,5vw,56px)}
+.big-stat{font-family:'Montserrat';font-weight:900;font-size:clamp(6rem,26vw,20rem);line-height:.82;color:var(--primary);letter-spacing:-.04em}
+.big-stat span{font-size:.28em;vertical-align:baseline;color:#fff}
+.big-stat-label{font-family:'Montserrat';font-weight:700;font-size:clamp(1.1rem,3vw,2rem);margin-top:.4em;letter-spacing:-.01em}
+.stat-side{display:flex;justify-content:center;gap:clamp(40px,8vw,120px);flex-wrap:wrap;margin-top:clamp(44px,6vw,72px)}
+.stat-side .n{font-family:'Montserrat';font-weight:900;font-size:clamp(2rem,5vw,3.2rem)}
+.stat-side .l{color:#888;font-size:.9rem;margin-top:.3em}
+
+/* catalog */
+#category-catalog{padding-block:clamp(64px,9vw,120px);position:relative}
+.cat-mood{position:relative;border-radius:14px;overflow:hidden;margin-bottom:clamp(40px,6vw,68px);border:1px solid rgba(255,0,128,.3)}
+.cat-mood img{width:100%;aspect-ratio:4/3;max-height:420px;object-fit:cover;object-position:center}
+.cat-mood .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,52px);background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+.cat-mood h2{font-weight:900;font-size:clamp(2rem,5.5vw,4rem);letter-spacing:-.03em;max-width:14ch}
+.cat-mood p{color:#ddd;margin-top:.6rem;font-size:1.05rem;max-width:40ch}
+.catgroup{margin-bottom:clamp(40px,5vw,64px)}
+.catgroup h3{font-family:'Montserrat';font-weight:900;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.01em;margin-bottom:1.2rem;display:flex;align-items:baseline;gap:.6em}
+.catgroup h3 small{font-family:'Open Sans';font-weight:400;font-size:.85rem;color:#777;letter-spacing:0}
+/* asymmetric bento for accounts */
+.bento{display:grid;gap:16px}
+.bento-accounts{grid-template-columns:2fr 1fr 1fr}
+.bento-accounts .card:first-child{grid-row:span 1}
+.bento-vpn{grid-template-columns:1fr 1fr}
+.bento-streaming{grid-template-columns:1fr 1.4fr}
+@media(max-width:760px){.bento-accounts,.bento-vpn,.bento-streaming{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.bento-accounts,.bento-vpn,.bento-streaming{grid-template-columns:1fr}}
+.card.big .price{font-size:2.2rem}
+
+/* trust */
+#trust-antiscam{background:var(--primary);color:#000;padding-block:clamp(60px,8vw,110px)}
+#trust-antiscam h2{font-weight:900;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;max-width:16ch;margin-bottom:clamp(36px,5vw,56px)}
+.trust-list{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px)}
+.trust-item{display:flex;flex-direction:column;gap:12px}
+.trust-item svg{width:38px;height:38px;stroke:#000;stroke-width:2;fill:none}
+.trust-item h4{font-family:'Montserrat';font-weight:900;font-size:1.15rem}
+.trust-item p{color:#0a3a24;font-size:.95rem}
+.trust-cta{margin-top:clamp(38px,5vw,56px)}
+.trust-cta .btn-ghost{border-color:#000;color:#000}
+.trust-cta .btn-ghost:hover{background:rgba(0,0,0,.1)}
+@media(max-width:720px){.trust-list{grid-template-columns:1fr;gap:28px}}
+
+/* feedbacks */
+#feedbacks{padding-block:clamp(64px,9vw,120px)}
+#feedbacks h2{font-weight:900;font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;margin-bottom:clamp(38px,5vw,56px);max-width:14ch}
+.reviews{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px}
+.review{background:var(--panel);border:1px solid #2a2a2a;border-radius:12px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.review:first-child{border-color:rgba(0,255,136,.4)}
+.stars{color:var(--primary);letter-spacing:.15em;font-size:1.05rem}
+.review p{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.5}
+.review:first-child p{font-size:clamp(1.15rem,2.2vw,1.5rem);font-family:'Montserrat';font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.review .who{font-family:'Montserrat';font-weight:700;font-size:.9rem;color:#aaa;margin-top:auto}
+@media(max-width:820px){.reviews{grid-template-columns:1fr}}
+/* marquee */
+.marquee{margin-top:clamp(44px,6vw,72px);border-top:1px solid #222;border-bottom:1px solid #222;padding-block:22px;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:clamp(40px,6vw,80px);animation:scrollx 22s linear infinite;will-change:transform}
+.marquee-track span{font-family:'Montserrat';font-weight:700;font-size:1.1rem;color:#666;letter-spacing:.02em;flex-shrink:0}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* final cta */
+#final-cta{min-height:88vh;display:flex;align-items:center;text-align:center;padding-block:clamp(70px,10vw,130px);background:radial-gradient(circle at 50% 40%,#0a1a12,#000 70%)}
+#final-cta h2{font-weight:900;font-size:clamp(2.6rem,8vw,7rem);letter-spacing:-.04em;max-width:16ch;margin:0 auto}
+#final-cta h2 em{font-style:normal;color:var(--primary)}
+#final-cta .reiter{font-family:'Montserrat';font-weight:700;color:#aaa;margin:clamp(24px,3vw,36px) 0;font-size:clamp(1rem,2vw,1.3rem)}
+#final-cta .reiter b{color:var(--primary)}
+#final-cta .btn-primary{font-size:1.15rem;padding:1.1em 2em}
+
+/* footer */
+footer{border-top:1px solid #1a1a1a;padding-block:40px;text-align:center;color:#666;font-size:.85rem}
+footer .wordmark{font-size:20px;margin-bottom:12px;display:inline-block}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+<style id="htmlpub-breakpoint-visibility">@media (max-width: 767px) { .hp-hide-mobile { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1199px) { .hp-hide-tablet { display: none !important; } }
+@media (min-width: 1200px) { .hp-hide-desktop { display: none !important; } }</style></head>
+<body>
+
+<header class="nav">
+  <div class="container navrow">
+    <a href="#" class="wordmark">Nova<span>Keys</span></a>
+    <nav class="navlinks">
+      <a href="#storefront-hero">Home</a>
+      <a href="#category-catalog">Store</a>
+      <a href="#feedbacks">Feedbacks</a>
+      <a href="#trust-antiscam">TOS</a>
+    </nav>
+    <div class="search">
+      <label for="q" style="position:absolute;left:-9999px">Buscar productos</label>
+      <input id="q" type="search" placeholder="Busca Netflix, NordVPN, Spotify...">
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="storefront-hero">
+  <div class="container hero-top">
+    <div class="tabs" role="tablist">
+      <button class="tab active">Cuentas</button>
+      <button class="tab">VPN</button>
+      <button class="tab">Streaming</button>
+      <button class="tab">Gaming</button>
+      <button class="tab">Software</button>
+    </div>
+    <div class="hero-head reveal in">
+      <h1>Entrega en <em>segundos</em>, no en horas.</h1>
+      <p class="hero-sub">
+        <span class="livedot">Stock verificado en vivo</span>
+        <span>· más de 18.400 pedidos completados.</span>
+      </p>
+    </div>
+    <div class="hero-cta-row reveal in">
+      <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-primary">Comprar ahora — stock en vivo</a>
+      <span class="hero-cta-note">Compra a las 3am, recíbelo a las 3:00:07am.</span>
+    </div>
+
+    <div class="pgrid" style="">
+      <article class="card reveal in" style="">
+        <div class="pname" style="">Netflix Premium&nbsp;</div>
+        <div class="price" style="">$4.00<small style="">/ mes</small></div>
+        <div class="spacer"></div>
+        <div class="badges" style=""><span class="badge badge-stock" style="">Stock: 42</span><span class="badge badge-instant" style="">Entrega instantánea ⚡</span></div>
+        <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+      </article>
+      <article class="card reveal in" style="">
+        <div class="pname">NordVPN · 1 año</div>
+        <div class="price">$9.00 <small>/ año</small></div>
+        <div class="spacer"></div>
+        <div class="badges"><span class="badge badge-stock">Stock: 31</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+        <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+      </article>
+      <article class="card reveal in">
+        <div class="pname">Spotify Premium</div>
+        <div class="price">$2.99 <small>/ mes</small></div>
+        <div class="spacer"></div>
+        <div class="badges"><span class="badge badge-stock">Stock: 58</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+        <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+      </article>
+      <article class="card reveal in" style="">
+        <div class="pname">Disney+ Premium</div>
+        <div class="price" style="">$3.50 <small>/ mes</small></div>
+        <div class="spacer"></div>
+        <div class="badges"><span class="badge badge-stock">Stock: 27</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+        <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+      </article>
+      <article class="card reveal in" style="">
+        <div class="pname" style="">ExpressVPN</div>
+        <div class="price" style="">$2.00&nbsp;<small style="">/ mes</small></div>
+        <div class="spacer"></div>
+        <div class="badges" style=""><span class="badge badge-stock" style="">Stock: 19</span><span class="badge badge-instant" style="">Entrega instantánea ⚡</span></div>
+        <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+      </article>
+      <article class="card reveal in" style="">
+        <div class="pname" style="">HBOMAX</div>
+        <div class="price" style="">$4.50 <small style="">/ mes</small></div>
+        <div class="spacer"></div>
+        <div class="badges" style=""><span class="badge badge-stock" style="">Stock: 44</span><span class="badge badge-instant" style="">Entrega instantánea ⚡</span></div>
+        <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how-instant-works" style="">
+  <div class="container">
+    <div class="how-lead reveal in">
+      <h2 style="">Cómo llega tan rápido.</h2>
+      <p>Un flujo automatizado de tres pasos. Sin colas, sin esperas, sin excusas.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal in">
+        <div class="num">01</div>
+        <h3>Elige y paga</h3>
+        <p>Tarjeta, cripto o PayPal. Escoges tu producto y confirmas en segundos.</p>
+      </div>
+      <div class="step reveal in">
+        <div class="num">02</div>
+        <h3>Recibes tus datos</h3>
+        <p>Tus credenciales llegan al correo en menos de 10 segundos. Sin intervención humana.</p>
+      </div>
+      <div class="step reveal in">
+        <div class="num">03</div>
+        <h3>Soporte 24/7</h3>
+        <p>Chat en vivo si algo falla, cualquier día, a cualquier hora.</p>
+      </div>
+    </div>
+    <div class="how-flowimg reveal in">
+      <img src="/api/pages/Aw4N7bX_4F/assets/zhc37kgw0sknv22w7qofg8k5" alt="" style="display:block;max-width:100%;height:auto;">
+      <div class="cap"><b>Sistema automatizado</b> — funciona incluso a las 3am.</div>
+    </div>
+  </div>
+</section>
+
+<section id="proof-metrics">
+  <div class="container">
+    <div class="stat-lead reveal in">Los números, en vivo</div>
+    <div class="reveal in">
+      <div class="big-stat" data-count="8" data-suffix=" seg"><span>8 seg</span></div>
+      <div class="big-stat-label">tiempo medio de entrega</div>
+    </div>
+    <div class="stat-side reveal in">
+      <div>
+        <div class="n">18.400+</div>
+        <div class="l">pedidos entregados</div>
+      </div>
+      <div>
+        <div class="n">4.9★</div>
+        <div class="l">de 2.100 reseñas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="category-catalog">
+  <div class="container">
+    <div class="cat-mood reveal in">
+      <img src="/api/pages/Aw4N7bX_4F/assets/jedtx82mqmj7m7h2bzepc62v" alt="" style="display:block;max-width:100%;height:auto;">
+      <div class="overlay">
+        <h2>La tienda que nunca cierra.</h2>
+        <p>Catálogo verificado por categoría, con stock real actualizado al minuto.</p>
+      </div>
+    </div>
+
+    <div class="tabs" style="margin-bottom:clamp(30px,4vw,44px)">
+      <button class="tab active">Cuentas</button>
+      <button class="tab">VPN</button>
+      <button class="tab">Streaming</button>
+      <button class="tab">Gaming</button>
+      <button class="tab">Software</button>
+    </div>
+
+    <div class="catgroup reveal in">
+      <h3>Cuentas <small>streaming premium verificado</small></h3>
+      <div class="bento bento-accounts">
+        <article class="card big">
+          <div class="pname">Netflix 4K UHD</div>
+          <div class="price">$3.99</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 42</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+        <article class="card">
+          <div class="pname">Disney+</div>
+          <div class="price">$2.50</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 27</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+        <article class="card">
+          <div class="pname">Crunchyroll</div>
+          <div class="price">$2.99</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 15</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="catgroup reveal in">
+      <h3>VPN <small>privacidad de nivel militar</small></h3>
+      <div class="bento bento-vpn">
+        <article class="card">
+          <div class="pname">NordVPN · 1 año</div>
+          <div class="price">$9.00</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 31</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+        <article class="card">
+          <div class="pname">ExpressVPN</div>
+          <div class="price">$8.00</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 19</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="catgroup reveal in">
+      <h3>Streaming <small>música y video sin límites</small></h3>
+      <div class="bento bento-streaming">
+        <article class="card">
+          <div class="pname">Spotify Premium</div>
+          <div class="price">$2.99</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 58</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+        <article class="card big">
+          <div class="pname">YouTube Premium</div>
+          <div class="price">$2.50</div>
+          <div class="spacer"></div>
+          <div class="badges"><span class="badge badge-stock">Stock: 44</span><span class="badge badge-instant">Entrega instantánea ⚡</span></div>
+          <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-buy">Comprar ahora</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust-antiscam">
+  <div class="container">
+    <h2>Cero riesgo. Esto es lo que te respalda.</h2>
+    <div class="trust-list">
+      <div class="trust-item reveal in">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        <h4>Garantía de reemplazo 24h</h4>
+        <p>¿Una cuenta falló? La reemplazamos dentro de las primeras 24 horas, sin preguntas.</p>
+      </div>
+      <div class="trust-item reveal in">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"></path><path d="M8 12l2.5 2.5L16 9"></path></svg>
+        <h4>Reembolso si no entregamos</h4>
+        <p>Si no recibes tu pedido, recuperas tu dinero. Simple y transparente.</p>
+      </div>
+      <div class="trust-item reveal in">
+        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+        <h4>Pagos cifrados</h4>
+        <p>Cada transacción va cifrada de punta a punta. Tus datos nunca se exponen.</p>
+      </div>
+    </div>
+    <div class="trust-cta reveal in">
+      <a href="#category-catalog" class="btn btn-ghost">Ver la tienda completa</a>
+    </div>
+  </div>
+</section>
+
+<section id="feedbacks">
+  <div class="container">
+    <h2>Lo que dicen a las 3am.</h2>
+    <div class="reviews">
+      <div class="review reveal in">
+        <div class="stars">★★★★★</div>
+        <p>“Llegó mi cuenta en 6 segundos, pensé que era mentira.”</p>
+        <div class="who">Carlos M.</div>
+      </div>
+      <div class="review reveal in">
+        <div class="stars">★★★★★</div>
+        <p>“La VPN funcionó al toque, soporte respondió a las 2am.”</p>
+        <div class="who">Lucía R.</div>
+      </div>
+      <div class="review reveal in">
+        <div class="stars">★★★★☆</div>
+        <p>“Reemplazo rápido cuando una cuenta falló.”</p>
+        <div class="who">Diego F.</div>
+      </div>
+    </div>
+    <div class="marquee reveal in">
+      <div class="marquee-track">
+        <span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Bitcoin</span><span>USDT</span>
+        <span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Bitcoin</span><span>USDT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="final-cta">
+  <div class="container">
+    <h2>Tu pedido, entregado antes de que <em>cambies de pestaña.</em></h2>
+    <p class="reiter"><b>8 seg</b> tiempo medio · <b>4.9★</b> de 2.100 reseñas</p>
+    <a href="https://link.mercadopago.cl/danhookershop" target="_blank" class="btn btn-primary">Comprar ahora — stock en vivo</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="#" class="wordmark">Nova<span>Keys</span></a>
+    <p>© 2024 NovaKeys · Cuentas premium, entregadas al instante. Stock real, no promesas.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
+  function showAll(){reveals.forEach(function(el){el.classList.add('in')});}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){io.observe(el);});
+    setTimeout(showAll,1200);
+  }else{showAll();}
+
+  // count up
+  var stat=document.querySelector('.big-stat');
+  if(stat){
+    var target=parseInt(stat.getAttribute('data-count'),10);
+    var suffix=stat.getAttribute('data-suffix')||'';
+    var span=stat.querySelector('span');
+    var done=false;
+    function run(){
+      if(done)return;done=true;
+      var start=null,dur=1100;
+      function step(ts){
+        if(!start)start=ts;
+        var p=Math.min((ts-start)/dur,1);
+        var v=Math.round((1-Math.pow(1-p,3))*target);
+        stat.childNodes[0].nodeValue='';
+        span.textContent=v+suffix;
+        if(p<1)requestAnimationFrame(step);
+      }
+      // put number outside span, suffix in span for styling
+      stat.innerHTML='<b style="font-weight:900">0</b>';
+    }
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      span.textContent=target+suffix;
+    }else if('IntersectionObserver' in window){
+      var so=new IntersectionObserver(function(en){
+        en.forEach(function(e){if(e.isIntersecting){
+          var start=null,dur=1100;
+          function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var v=Math.round((1-Math.pow(1-p,3))*target);span.textContent=v+suffix;if(p<1)requestAnimationFrame(step);}
+          requestAnimationFrame(step);so.disconnect();
+        }});
+      },{threshold:.4});
+      so.observe(stat);
+    }else{span.textContent=target+suffix;}
+  }
+})();
+</script>
+<noscript><style>[class*="reveal"],[data-reveal],[data-animate],.fade-in,.fade-up,.scroll-reveal,.animate-in{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript><script id="hp-reveal-safety">(function(){var S='[class*="reveal"],[data-reveal],[data-animate],.fade-in,.fade-up,.scroll-reveal,.animate-in';function v(e){e.style.setProperty('opacity','1','important');e.style.setProperty('transform','none','important');e.style.setProperty('visibility','visible','important');}function sweep(){try{var n=document.querySelectorAll(S),h=(window.innerHeight||document.documentElement.clientHeight||0)*1.25,i,e,r;for(i=0;i<n.length;i++){e=n[i];r=e.getBoundingClientRect();if(r.top<h&&r.bottom>-1&&parseFloat(getComputedStyle(e).opacity)===0)v(e);}}catch(_){}}var t;function s(){if(t)return;t=setTimeout(function(){t=0;sweep();},200);}if(document.readyState==='complete'){setTimeout(sweep,1200);}else{window.addEventListener('load',function(){setTimeout(sweep,1200);});}window.addEventListener('scroll',s,{passive:true});window.addEventListener('resize',s,{passive:true});})();</script>
+</body></html>
